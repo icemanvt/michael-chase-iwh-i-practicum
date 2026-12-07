@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    main.container
+      header.page-header
+        h1 Bonsai Specimens
+        a.btn(href="/update-cobj") Add to this table
+
+      if data && data.length
+        table.data-table
+          thead
+            tr
+              th Name
+              th Species
+              th Origin Notes
+          tbody
+            each record in data
+              tr
+                td= record.properties.name || '—'
+                td= record.properties.species || '—'
+                td= record.properties.origin_notes || '—'
+      else
+        p.empty-state No Bonsai Specimen records found. Click "Add to this table" to create one.

@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    main.container
+      header.page-header
+        h1 Create Bonsai Specimen
+        a.btn.btn-secondary(href="/") Return to the homepage
+
+      form.cobj-form(action="/update-cobj", method="POST")
+        .form-group
+          label(for="name") Name
+          input#name(type="text", name="name", required, placeholder="e.g., Granite Cling")
+
+        .form-group
+          label(for="species") Species
+          input#species(type="text", name="species", required, placeholder="e.g., Northern White Cedar")
+
+        .form-group
+          label(for="origin_notes") Origin Notes
+          input#origin_notes(type="text", name="origin_notes", placeholder="e.g., Collected from rocky ledge, early trunk taper")
+
+        .form-actions
+          button.btn(type="submit") Submit
